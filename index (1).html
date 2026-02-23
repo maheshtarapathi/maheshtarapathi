@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahesh Tarapathi — Digital Creator & Cricket Analyst</title>
+<meta name="description" content="Mahesh Tarapathi — Digital Creator, Cricket Analyst, Reel & YouTube Editor from Bangalore. Follow for IPL analysis, photography, and lifestyle content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #e8192c;
+    --gold: #f5a623;
+    --dark: #080808;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --light: #f0ece4;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,25,44,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease, top 0.15s ease, width 0.3s, height 0.3s;
+  }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    backdrop-filter: blur(0px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--light);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--light); }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--light); transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 5%;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'MT';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40vw;
+    color: rgba(255,255,255,0.018);
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,25,44,0.12);
+    border: 1px solid rgba(232,25,44,0.3);
+    color: var(--red);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1 .outline {
+    -webkit-text-stroke: 1.5px var(--light);
+    color: transparent;
+  }
+  h1 .accent { color: var(--red); }
+
+  .hero-sub {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 420px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(232,25,44,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--light);
+    padding: 13px 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--light); }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* HERO RIGHT — avatar placeholder */
+  .hero-right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s 0.5s ease both;
+  }
+  .avatar-frame {
+    width: clamp(280px, 35vw, 480px);
+    aspect-ratio: 3/4;
+    position: relative;
+  }
+  .avatar-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--dark3) 0%, #1e0a0c 100%);
+    border: 1px solid var(--border);
+  }
+  .avatar-accent {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 40%; height: 40%;
+    border-top: 2px solid var(--red);
+    border-right: 2px solid var(--red);
+  }
+  .avatar-accent2 {
+    position: absolute;
+    bottom: -2px; left: -2px;
+    width: 40%; height: 40%;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .avatar-inner {
+    position: absolute;
+    inset: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 50%);
+  }
+  .avatar-placeholder {
+    position: absolute;
+    inset: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px dashed rgba(255,255,255,0.1);
+  }
+  .avatar-placeholder-icon { font-size: 3rem; opacity: 0.3; }
+  .avatar-placeholder-text { color: var(--muted); font-size: 0.75rem; letter-spacing: 1px; text-align: center; line-height: 1.6; }
+  .avatar-info {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+  }
+  .avatar-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .avatar-role { color: var(--red); font-size: 0.75rem; letter-spacing: 1px; margin-top: 4px; }
+  .avatar-location { color: var(--muted); font-size: 0.72rem; margin-top: 6px; }
+
+  .floating-badge {
+    position: absolute;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    font-size: 0.75rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  .floating-badge.rcb {
+    top: 15%;
+    left: -20px;
+    border-left: 3px solid var(--red);
+  }
+  .floating-badge.editor {
+    bottom: 20%;
+    right: -20px;
+    border-left: 3px solid var(--gold);
+    animation-delay: 2s;
+  }
+  .badge-icon { font-size: 1.2rem; }
+  .badge-text { color: var(--muted); font-size: 0.65rem; letter-spacing: 1px; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeIn 2s 1s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%{height:0;opacity:1} 100%{height:50px;opacity:0} }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--dark2);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-dot { color: var(--red); font-size: 0.5rem; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--red);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--red); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .about-text { color: rgba(240,236,228,0.7); line-height: 1.8; font-size: 1rem; }
+  .about-text p + p { margin-top: 20px; }
+  .about-text strong { color: var(--light); font-weight: 500; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--red);
+    transition: height 0.4s;
+  }
+  .skill-card:hover::before { height: 100%; }
+  .skill-card:hover { border-color: rgba(232,25,44,0.2); transform: translateY(-4px); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  .skill-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+  /* WHAT I DO */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--dark);
+    padding: 48px 36px;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--dark2); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .service-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+  .service-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* CRICKET SECTION */
+  .cricket-section {
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cricket-section::before {
+    content: '🏏';
+    position: absolute;
+    font-size: 30vw;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .cricket-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .cricket-cards { display: flex; flex-direction: column; gap: 16px; }
+  .cricket-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .cricket-card:hover { transform: translateX(8px); border-color: rgba(232,25,44,0.3); }
+  .cricket-card-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .cricket-card-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .cricket-card-sub { color: var(--muted); font-size: 0.78rem; }
+  .rcb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(232,25,44,0.1);
+    border: 1px solid rgba(232,25,44,0.3);
+    padding: 16px 24px;
+    margin-top: 16px;
+  }
+  .rcb-badge-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+  .rcb-badge-sub { color: var(--muted); font-size: 0.78rem; }
+
+  /* SOCIAL / CONNECT */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .social-card {
+    background: var(--dark);
+    padding: 40px 28px;
+    text-decoration: none;
+    color: var(--light);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .social-card::after {
+    content: '↗';
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: transform 0.3s, color 0.3s;
+  }
+  .social-card:hover { background: var(--dark2); transform: translateY(-4px); }
+  .social-card:hover::after { transform: translate(4px, -4px); color: var(--light); }
+  .social-platform { color: var(--muted); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+  .social-handle { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+  .social-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+  .social-icon { font-size: 2rem; }
+
+  /* CONTACT */
+  .contact-section { background: var(--dark2); }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .form-input, .form-textarea {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--light);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: rgba(232,25,44,0.5); }
+  .form-textarea { height: 120px; }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item { display: flex; flex-direction: column; gap: 6px; }
+  .contact-item-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .contact-item-value { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; }
+  .contact-item-value a { color: var(--light); text-decoration: none; transition: color 0.3s; }
+  .contact-item-value a:hover { color: var(--red); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--light);
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-copy { color: var(--muted); font-size: 0.78rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    .about-grid, .cricket-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 24px; }
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--light);
+    text-decoration: none;
+    letter-spacing: 3px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--red); }
+  .mobile-close {
+    position: absolute;
+    top: 28px; right: 5%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 480px) {
+    .social-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose">✕</span>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#cricket" onclick="closeMobile()">Cricket</a>
+  <a href="#connect" onclick="closeMobile()">Connect</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MAHESH<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#cricket">Cricket</a></li>
+    <li><a href="#connect">Connect</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for collaborations</div>
+    <h1>
+      MAHESH<br>
+      <span class="outline">TARAP</span><span class="accent">ATHI</span>
+    </h1>
+    <p class="hero-sub">
+      Digital Creator · Cricket Analyst · Reel & YouTube Editor from Bangalore.
+      Telling stories through cricket, portraits & lifestyle content.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">24</div>
+        <div class="stat-label">Years Old</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Platforms</div>
+      </div>
+      <div>
+        <div class="stat-num">RCB</div>
+        <div class="stat-label">Die Hard Fan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="avatar-frame">
+      <div class="avatar-bg"></div>
+      <div class="avatar-accent"></div>
+      <div class="avatar-accent2"></div>
+      <div class="avatar-placeholder">
+        <div class="avatar-placeholder-icon">📷</div>
+        <div class="avatar-placeholder-text">Replace with<br>your best photo<br>(see guide below)</div>
+      </div>
+      <div class="avatar-info">
+        <div class="avatar-name">Mahesh Tarapathi</div>
+        <div class="avatar-role">Digital Creator · Cricket Analyst</div>
+        <div class="avatar-location">📍 Bangalore, India</div>
+      </div>
+    </div>
+    <div class="floating-badge rcb">
+      <div class="badge-icon">🏏</div>
+      <div>
+        <div style="font-weight:600;font-size:0.85rem;">RCB Fan</div>
+        <div class="badge-text">IPL ANALYST</div>
+      </div>
+    </div>
+    <div class="floating-badge editor">
+      <div class="badge-icon">🎬</div>
+      <div>
+        <div style="font-weight:600;font-size:0.85rem;">Reel Editor</div>
+        <div class="badge-text">CONTENT CREATOR</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Digital Creator <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Cricket Analyst <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Reel Editor <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Blogger <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">RCB Fan <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Kundapura → Bangalore <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">YouTube Editor <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Portrait Photographer <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">IPL Content <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Digital Creator <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Cricket Analyst <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Reel Editor <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Blogger <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">RCB Fan <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Kundapura → Bangalore <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">YouTube Editor <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">Portrait Photographer <span class="marquee-dot">●</span></div>
+    <div class="marquee-item">IPL Content <span class="marquee-dot">●</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title reveal">THE STORY<br>BEHIND THE SCREEN</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Hey, I'm <strong>Mahesh Tarapathi</strong> — a 24-year-old digital creator from <strong>Kundapura</strong>, now living and creating in <strong>Bangalore</strong>. I turned my passion for cricket and storytelling into a full-time creative journey.
+      </p>
+      <p>
+        I create content across <strong>Instagram, X (Twitter), and Threads</strong> — from deep cricket analysis and IPL breakdowns to portrait photography and lifestyle trends. Every piece of content I make is driven by one thing: <strong>genuine passion</strong>.
+      </p>
+      <p>
+        As a <strong>Reel and YouTube Editor</strong>, I help creators bring their vision to life through sharp, engaging edits that actually get views. I understand the algorithm — and more importantly, I understand what makes people stop scrolling.
+      </p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-icon">🏏</div>
+        <div class="skill-name">Cricket Analysis</div>
+        <div class="skill-desc">Deep IPL breakdowns, player stats, match previews and post-match analysis.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Video Editing</div>
+        <div class="skill-desc">Reels, YouTube videos, transitions, color grading — your content, elevated.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📸</div>
+        <div class="skill-name">Photography</div>
+        <div class="skill-desc">Portraits, lifestyle, and street photography with a cinematic eye.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Blogging</div>
+        <div class="skill-desc">Cricket blogs, lifestyle trends, creator tips — words that connect.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="work">
+  <div class="section-label">What I Do</div>
+  <div class="section-title reveal">CREATIVE<br>SERVICES</div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🎥</div>
+      <div class="service-name">Reel & YouTube Editing</div>
+      <div class="service-desc">High-energy edits built for engagement. I handle cuts, transitions, captions, color grading, and music sync — everything you need to go viral.</div>
+      <div class="service-tags">
+        <span class="tag">Reels</span>
+        <span class="tag">YouTube Shorts</span>
+        <span class="tag">Long Form</span>
+        <span class="tag">Color Grade</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🏏</div>
+      <div class="service-name">Cricket Content & Analysis</div>
+      <div class="service-desc">Match previews, IPL analysis, player breakdowns, and trending cricket takes — written and video-ready content for your cricket page.</div>
+      <div class="service-tags">
+        <span class="tag">IPL</span>
+        <span class="tag">Match Analysis</span>
+        <span class="tag">Twitter Threads</span>
+        <span class="tag">Video Essays</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">📱</div>
+      <div class="service-name">Social Media Content</div>
+      <div class="service-desc">Content strategy, captions, carousels, and trending posts across Instagram, X, and Threads. Built around your niche and audience.</div>
+      <div class="service-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">X / Twitter</span>
+        <span class="tag">Threads</span>
+        <span class="tag">Carousels</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRICKET SECTION -->
+<section id="cricket" class="cricket-section">
+  <div class="section-label">Cricket Corner</div>
+  <div class="section-title reveal">CRICKET IS<br>MY LANGUAGE</div>
+  <div class="cricket-grid">
+    <div class="cricket-cards reveal">
+      <div class="cricket-card">
+        <div class="cricket-card-icon">📊</div>
+        <div>
+          <div class="cricket-card-title">IPL Deep Dives</div>
+          <div class="cricket-card-sub">Match-by-match analysis, player form, and team strategies</div>
+        </div>
+      </div>
+      <div class="cricket-card">
+        <div class="cricket-card-icon">🔥</div>
+        <div>
+          <div class="cricket-card-title">Hot Takes on X</div>
+          <div class="cricket-card-sub">Real-time cricket reactions and trending cricket discourse</div>
+        </div>
+      </div>
+      <div class="cricket-card">
+        <div class="cricket-card-icon">🎙️</div>
+        <div>
+          <div class="cricket-card-title">Cricket Blogs</div>
+          <div class="cricket-card-sub">Long-form cricket writing — the kind that makes you think</div>
+        </div>
+      </div>
+      <div class="cricket-card">
+        <div class="cricket-card-icon">📹</div>
+        <div>
+          <div class="cricket-card-title">Cricket Reels & Edits</div>
+          <div class="cricket-card-sub">Highlight edits, countdown videos, and cricket tributes</div>
+        </div>
+      </div>
+      <div class="rcb-badge">
+        <span style="font-size:2rem;">❤️</span>
+        <div>
+          <div class="rcb-badge-text">Royal Challengers Bangalore</div>
+          <div class="rcb-badge-sub">Lifelong RCB supporter · Ee sala cup namde!</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative;">
+      <div style="background:var(--dark);border:1px solid var(--border);padding:40px;position:relative;overflow:hidden;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(232,25,44,0.1);position:absolute;right:-10px;bottom:-20px;line-height:1;">RCB</div>
+        <div style="font-size:0.7rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">Cricket Analyst Profile</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;line-height:1.1;margin-bottom:20px;">Covering IPL Since Day One</div>
+        <div style="color:rgba(240,236,228,0.6);font-size:0.88rem;line-height:1.8;margin-bottom:24px;">
+          From post-match threads to pre-season predictions — I bring cricket content that's informed, passionate, and always on time.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.8rem;">Primary Platform</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;">X (Twitter)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.8rem;">Favourite Team</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;color:var(--red);">RCB 🏏</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.8rem;">Content Type</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;">Analysis + Hot Takes</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+            <span style="color:var(--muted);font-size:0.8rem;">Season Coverage</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;">IPL · T20 WC · Tests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT / SOCIAL -->
+<section id="connect">
+  <div class="section-label">Find Me Online</div>
+  <div class="section-title reveal">LET'S<br>CONNECT</div>
+  <div class="social-grid reveal">
+    <a href="https://x.com/yourhandle" target="_blank" class="social-card">
+      <div class="social-icon">𝕏</div>
+      <div>
+        <div class="social-platform">X · Twitter</div>
+        <div class="social-handle">@YourHandle</div>
+      </div>
+      <div class="social-desc">IPL analysis, cricket hot takes, and trending content</div>
+    </a>
+    <a href="https://instagram.com/yourhandle" target="_blank" class="social-card">
+      <div class="social-icon">📸</div>
+      <div>
+        <div class="social-platform">Instagram</div>
+        <div class="social-handle">@YourHandle</div>
+      </div>
+      <div class="social-desc">Portraits, reels, lifestyle and behind-the-scenes</div>
+    </a>
+    <a href="https://threads.net/yourhandle" target="_blank" class="social-card">
+      <div class="social-icon">🧵</div>
+      <div>
+        <div class="social-platform">Threads</div>
+        <div class="social-handle">@YourHandle</div>
+      </div>
+      <div class="social-desc">Photography, portraits and personal updates</div>
+    </a>
+    <a href="https://youtube.com/yourchannel" target="_blank" class="social-card">
+      <div class="social-icon">▶️</div>
+      <div>
+        <div class="social-platform">YouTube</div>
+        <div class="social-handle">Your Channel</div>
+      </div>
+      <div class="social-desc">Cricket videos, edits, vlogs and more</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title reveal">WORK WITH<br>ME</div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <p style="color:rgba(240,236,228,0.6);line-height:1.8;margin-bottom:32px;">
+        Want to collaborate on cricket content, need a Reel edited, or looking for a digital creator to partner with? Drop me a message — I reply to everyone.
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:mahesh@maheshtarapathi.com">mahesh@maheshtarapathi.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Bangalore, Karnataka, India</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Originally From</div>
+          <div class="contact-item-value">Kundapura, Karnataka</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Open To</div>
+          <div class="contact-item-value" style="font-size:0.9rem;color:rgba(240,236,228,0.7);">Brand Collabs · Editing Projects · Cricket Content · Podcasts</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">What's This About?</label>
+        <input type="text" class="form-input" placeholder="Collaboration, editing, cricket content...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me what you have in mind..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="handleSubmit()" style="border:none;cursor:pointer;text-align:center;margin-top:8px;">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MAHESH<span>.</span></div>
+  <div class="footer-copy">© 2025 Mahesh Tarapathi · All rights reserved</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#cricket">Cricket</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    }, 80);
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursor.style.background = '#f5a623';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursor.style.background = 'var(--red)';
+    });
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // CONTACT FORM
+  function handleSubmit() {
+    const btn = document.querySelector('.contact-form .btn-primary');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
